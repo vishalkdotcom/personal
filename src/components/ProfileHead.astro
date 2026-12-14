@@ -31,7 +31,7 @@ const data = {
       mainEntity: { "@id": person },
       primaryImageOfPage: { "@id": card },
       mentions: projects.map((project) => ({
-        "@type": project.id === "awesomeapps" ? "WebSite" : "WebApplication",
+        "@type": project.id === "awesomeapps" ? "WebSite" : "CreativeWork",
         name: project.name,
         url: project.url,
         description: project.summary,
