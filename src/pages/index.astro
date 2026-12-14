@@ -1,0 +1,73 @@
+---
+import Arrow from "../components/Arrow.astro";
+import Site from "../components/Site.astro";
+import Radio from "../components/Radio.astro";
+import Directory from "../components/Directory.astro";
+import Snap from "../components/Snap.astro";
+import Grid from "../components/Grid.astro";
+import Survey from "../components/Survey.astro";
+import WorkIcon from "../components/WorkIcon.astro";
+import { projects, experience } from "../projects";
+const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, promptsurvey: Survey };
+---
+
+<Site>
+  <section id="shelf" aria-label="Independent projects">
+    <div class="intro" id="about">
+      <div>
+        <h1>Vishal Kumar</h1>
+        <p>Senior product engineer · Punjab, India</p>
+      </div>
+      <p class="statement">
+        I’ve spent over 12 years building software, from workplace surveys to tools for data
+        scientists. These days I design, build and run{" "}
+        <a href="https://awesomeapps.org">awesomeapps.org</a>, a directory of free software.
+      </p>
+    </div>
+    <div class="sectiontitle">
+      <h2>My projects</h2>
+      <a href="#work">Experience ↓</a>
+    </div>
+    <div class="shelf">
+      {projects.map((p) => {
+        const Cover = covers[p.id];
+        return (
+          <a class="package" id={p.id} href={p.url} style={{ "--paper": p.paper, "--type": p.ink }}>
+            <span aria-hidden="true" class="shadow">
+              <span class="box">
+                <Cover />
+                <span class="spine"></span>
+              </span>
+            </span>
+            <span class="caption">
+              {p.name}
+              <Arrow />
+            </span>
+            <span class="blurb">{p.summary}</span>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+  <section id="work" aria-labelledby="work-title">
+    <div class="sectiontitle">
+      <h2 id="work-title">Experience</h2>
+      <a href="/vishal-cv.pdf">
+        Full resume
+        <Arrow />
+      </a>
+    </div>
+    {experience.map((job) => (
+      <article class="entry" id={job.id}>
+        <WorkIcon name={job.id} />
+        <div>
+          <h3>{job.name}</h3>
+          <p>{job.role}</p>
+        </div>
+        <small>{job.dates}</small>
+        <p class="desc">{job.summary}</p>
+      </article>
+    ))}
+  </section>
+  <Radio />
+</Site>

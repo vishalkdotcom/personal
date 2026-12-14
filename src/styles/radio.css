@@ -1,0 +1,493 @@
+@layer components {
+  .portfolio {
+    #radio {
+      width: min(90%, 1100px);
+      margin: auto;
+    }
+    .radiohead {
+      display: flex;
+      justify-content: space-between;
+      gap: 25px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    .radiohead h2 {
+      font-weight: 550;
+      letter-spacing: -0.058em;
+      word-spacing: 0.06em;
+    }
+    .radiohead h2 i {
+      font:
+        italic 1.05em Georgia,
+        serif;
+      color: #ff703e;
+    }
+    .radiohead p {
+      max-width: 340px;
+      color: #dedbd6;
+      font-size: 16px;
+    }
+    .metal {
+      position: relative;
+      padding: 3.6%;
+      background:
+        repeating-linear-gradient(0deg, #fff1 0 1px, #00000004 1px 2px),
+        linear-gradient(110deg, #aaa9a2, #efeee9 35%, #bbb9b1 95%);
+      color: #201e1a;
+      border-radius: 25px;
+      box-shadow:
+        inset 1px 2px 2px white,
+        inset -2px -4px 4px #0004,
+        0 7px #777771,
+        0 12px #43433f,
+        0 22px 24px #0009,
+        0 36px 50px #0007;
+    }
+    .metal:before,
+    .metal:after {
+      content: "";
+      position: absolute;
+      top: 4%;
+      height: 7px;
+      width: 7px;
+      background: radial-gradient(circle, #222 15%, #747371 22%, #c4c4bd 51%, transparent 68%) top /
+        7px 7px repeat-y;
+      background-repeat: space;
+      background-size: 7px 7px;
+    }
+    .metal:before {
+      left: 13px;
+    }
+    .metal:after {
+      right: 13px;
+    }
+    .face {
+      display: grid;
+      grid-template-columns: 1fr 3.1fr;
+      gap: 3.5%;
+    }
+    .speaker {
+      border-radius: 12px;
+      background: radial-gradient(
+          circle,
+          #10100f 0 29%,
+          #74736d 31% 35%,
+          #faf9f544 36% 43%,
+          transparent 45%
+        )
+        0 0/9px 9px;
+      box-shadow: inset 1px 1px 4px #0002;
+      opacity: 0.93;
+    }
+    .display {
+      overflow: clip;
+      min-width: 0;
+      padding: 22px 30px;
+      color: #d1ff90;
+      background:
+        repeating-linear-gradient(0deg, #0002 0 1px, transparent 1px 4px),
+        radial-gradient(ellipse at top left, #2a4231, #10231f);
+      border: 6px solid #292b28;
+      box-shadow:
+        inset 0 4px 16px #000b,
+        0 2px 2px #fffe,
+        0 -2px 3px #333;
+      border-radius: 12px;
+      font: 14px var(--font-mono);
+      text-shadow: 0 0 10px #baff6755;
+    }
+    .display h3 {
+      font: clamp(38px, 4.4vw, 72px)/1.15 var(--font-mono);
+      letter-spacing: -0.058em;
+      word-spacing: 0.06em;
+      margin: 12px 0 4px;
+    }
+    .display p {
+      max-width: 100%;
+      font-size: 15px;
+    }
+    .display small {
+      color: #c6ed9f;
+    }
+    .display a {
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 1px solid;
+    }
+    .ticks {
+      margin-top: 18px;
+      height: 29px;
+      position: relative;
+      background:
+        repeating-linear-gradient(90deg, #afee894d 0 1px, transparent 1px 1.805%) bottom / 100% 45%
+          no-repeat,
+        repeating-linear-gradient(90deg, #c7f89b 0 2px, transparent 2px 14.28%);
+      border-bottom: 1px solid #c7f89b;
+    }
+    .ticks span {
+      position: absolute;
+      inset: 0 2px;
+      pointer-events: none;
+    }
+    .ticks span::before {
+      content: "";
+      left: -2px;
+      position: absolute;
+      top: -10px;
+      bottom: -6px;
+      width: 4px;
+      background: #ff6935;
+      box-shadow: 0 0 8px #ff6935aa;
+      pointer-events: none;
+    }
+    .ticks input {
+      opacity: 0;
+      touch-action: pan-y;
+      position: absolute;
+      inset: -12px 0;
+      width: 100%;
+      height: 50px;
+      margin: 0;
+    }
+    .ticks:has(input:focus-visible) {
+      outline: 2px solid white;
+      outline-offset: 10px;
+    }
+    .bottom {
+      display: flex;
+      gap: 4%;
+      align-items: center;
+      padding-top: 24px;
+    }
+    .brand {
+      width: 22%;
+      font-weight: 850;
+      letter-spacing: -0.06em;
+      font-size: 26px;
+      line-height: 1.1;
+    }
+    .brand small {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      margin-top: 8px;
+    }
+    .keys {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+    }
+    .keys button {
+      flex: 1;
+      border: 1px solid #62625c;
+      border-radius: 6px;
+      padding: 15px 0;
+      text-align: center;
+      background: linear-gradient(#f5f4ef, #c1c0bb);
+      box-shadow:
+        0 4px #81817a,
+        0 7px 5px #0005,
+        inset 0 1px 2px #fff;
+      font: 13px var(--font-mono);
+      letter-spacing: 0.03em;
+    }
+    .keys button:last-child {
+      background: linear-gradient(#ff8959, #f35621);
+      box-shadow:
+        0 4px #8d350c,
+        0 7px 5px #0006,
+        inset 0 1px 2px #fff;
+    }
+    .keys button:active {
+      box-shadow:
+        0 1px #555,
+        inset 0 2px 4px #0003;
+    }
+    .dial {
+      width: 10%;
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: repeating-conic-gradient(#201d1b, #555 2deg, #222 4deg);
+      box-shadow:
+        1px 4px #111,
+        0 10px 12px #0007;
+      padding: 7px;
+    }
+    .dial i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      border-radius: 100%;
+      background: conic-gradient(#222, #464646, #202020, #333, #222);
+      position: relative;
+      pointer-events: none;
+    }
+    .dial i:after {
+      content: "";
+      height: 25%;
+      width: 4px;
+      position: absolute;
+      top: 1%;
+      left: calc(50% - 2px);
+      background: #ff6735;
+    }
+    .presets {
+      display: grid;
+      grid-template-columns: auto repeat(8, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 44px;
+      align-items: center;
+    }
+    .presets small {
+      margin-right: 12px;
+      color: #d9d6cd;
+    }
+    .presets button {
+      color: #e0dfda;
+      background: #ffffff05;
+      border: 1px solid #ffffff38;
+      border-radius: 6px;
+      font-size: 14px;
+      text-align: center;
+      padding: 4px;
+    }
+    .presets button[aria-pressed="true"] {
+      background: #d1ff90;
+      color: #14231b;
+      border-color: transparent;
+    }
+    .presets button:active {
+      box-shadow: inset 0 0 0 2px currentColor;
+    }
+  }
+  @media (max-width: 1050px) {
+    .portfolio .presets {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 36px;
+    }
+    .portfolio .presets small {
+      grid-column: 1/-1;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio {
+      .presets button:not([aria-pressed="true"]):hover {
+        background: #ffffff15;
+        border-color: #ffffff70;
+      }
+      .keys button:hover:not(:active) {
+        border-color: var(--ink);
+      }
+      .dial {
+        cursor: grab;
+      }
+      .dial:active {
+        cursor: grabbing;
+      }
+      #openApp:hover {
+        color: white;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio {
+      .stepping :is(.dial i, .ticks span) {
+        transition: transform 160ms cubic-bezier(0.2, 0.78, 0.25, 1);
+      }
+      .keys button:not(:focus-visible) {
+        transition: transform 110ms ease-out;
+      }
+      .keys button:active:not(:focus-visible) {
+        transform: translateY(3px);
+        transition-duration: 55ms;
+      }
+    }
+  }
+  @media (forced-colors: active) {
+    .portfolio {
+      .presets button[aria-pressed="true"] {
+        outline: 2px solid Highlight;
+        outline-offset: -4px;
+      }
+      .ticks input {
+        opacity: 1;
+      }
+      .ticks span {
+        display: none;
+      }
+    }
+  }
+  @media (max-width: 880px) {
+    .portfolio {
+      .radiohead {
+        display: block;
+      }
+
+      .radiohead p {
+        margin-top: 18px;
+        max-width: 48ch;
+      }
+
+      .radiohead h2 {
+        font-size: clamp(43px, 9.6vw, 75px);
+      }
+      .speaker,
+      .brand,
+      .metal:before,
+      .metal:after {
+        display: none;
+      }
+      .face {
+        display: block;
+      }
+      .metal {
+        padding: 18px;
+      }
+      .dial {
+        width: 16%;
+        min-width: 48px;
+      }
+      .keys button {
+        font-size: 12px;
+        padding: 12px 0;
+      }
+      .display {
+        padding: 18px;
+      }
+      .display p {
+        font-size: 14px;
+      }
+      .display .flex {
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .display small,
+      .display a {
+        font-size: 11px;
+      }
+      .bottom {
+        padding-top: 14px;
+      }
+
+      .radiohead {
+        margin-bottom: 24px;
+      }
+    }
+  }
+  @media (max-width: 580px) {
+    .portfolio {
+      .display {
+        padding: 13px 11px;
+      }
+      .display p {
+        font-size: 13px;
+      }
+      .keys button {
+        font-size: clamp(10px, 2.95vw, 12px);
+      }
+      .metal {
+        padding: 12px;
+      }
+      .radiohead h2 {
+        font-size: 11vw;
+      }
+    }
+  }
+  .portfolio {
+    .dark {
+      background: #1b1b1a;
+      color: #f8f6f0;
+    }
+    #radio {
+      padding: 64px 0;
+    }
+    .radiohead h2 {
+      font-size: clamp(40px, 6.1vw, 88px);
+    }
+    #openApp {
+      border: none;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .display p {
+      min-height: 48px;
+    }
+    .display h3 {
+      overflow-wrap: anywhere;
+    }
+    .display .flex {
+      gap: 4px;
+    }
+    #radio :focus-visible {
+      outline-color: white;
+    }
+    #radio .bottom :focus-visible {
+      outline-color: #111;
+      outline-offset: 3px;
+    }
+    #radio .keys button:focus-visible {
+      outline-offset: -4px;
+    }
+    .dial {
+      touch-action: none;
+    }
+    .keys button {
+      color: #111;
+    }
+  }
+  @media (max-width: 880px) {
+    .portfolio {
+      #radio {
+        padding: 40px 0;
+      }
+      .display p {
+        min-height: 65px;
+      }
+      .metal {
+        max-width: 100%;
+      }
+      .display h3 {
+        font-size: 36px;
+      }
+      .radiohead p {
+        max-width: 39ch;
+      }
+    }
+  }
+  @media (max-width: 580px) {
+    .portfolio {
+      #radio .radiohead h2 {
+        font-size: 11vw;
+      }
+      .display p {
+        min-height: 74px;
+      }
+      .display h3 {
+        font-size: 30px;
+      }
+      .display .flex {
+        align-items: center;
+      }
+      .presets {
+        gap: 6px;
+      }
+      .presets button {
+        font-size: clamp(12px, 3.3vw, 14px);
+        padding: 2px;
+      }
+      .display a {
+        font-size: 13px;
+      }
+      .metal {
+        border-radius: 18px;
+      }
+    }
+  }
+}
+
+@media (scripting: none) {
+  .portfolio #radio :is(.presets, .metal, .tune) {
+    display: none;
+  }
+}

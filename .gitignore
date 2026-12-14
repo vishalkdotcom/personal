@@ -16,7 +16,14 @@ Thumbs.db
 .env
 .env.*
 !.env.example
-!.env.test
+.dev.vars
+.dev.vars.*
+
+# Local reference material
+/src/images/
+*.eml
+*.pem
+*.key
 
 # Vite
 vite.config.js.timestamp-*
@@ -28,3 +35,5 @@ src/__screenshots__/
 
 # Local wayfinder research / prototypes (not the issue tracker)
 .scratch/
+.astro/
+dist/

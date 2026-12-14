@@ -1,22 +1,9 @@
-# Local Quality Gate: staged oxfmt + oxlint only.
-# Full `bun check` / `bun run test` stay out of the commit hook (CI owns those).
-# https://lefthook.dev/configuration/
-
 pre-commit:
   jobs:
-    - name: oxfmt
-      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,css,html}"
-      exclude:
-        - "dist/**"
-        - "docs/perf/**"
-        - ".scratch/**"
-      run: bunx oxfmt {staged_files}
+    - name: prettier
+      glob: "{src,functions}/**/*.{ts,astro,css}"
+      run: bunx prettier --write {staged_files}
       stage_fixed: true
-
     - name: oxlint
-      glob: "*.{js,jsx,ts,tsx,mjs,cjs}"
-      exclude:
-        - "dist/**"
-        - "docs/perf/**"
-        - ".scratch/**"
+      glob: "{src,functions}/**/*.ts"
       run: bunx oxlint {staged_files}

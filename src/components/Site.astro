@@ -1,0 +1,111 @@
+---
+import Arrow from "./Arrow.astro";
+import Wordmark from "./Wordmark.astro";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/radio.css";
+import "../styles/shelf.css";
+
+import { CONTACT_EMAIL } from "../contact/content";
+interface Props {
+  title?: string;
+  description?: string;
+}
+const {
+  title = "Vishal Kumar · Senior product engineer",
+  description = "Independent software, AI applications and frontend engineering by Vishal Kumar in Punjab, India.",
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ""), Astro.site);
+const socialImage = new URL("/og.png", Astro.site);
+const socialAlt =
+  "Vishal Kumar, senior product engineer. Illustrated software boxes for awesomeapps.org, Snap2Paper, PDFGrid and PromptSurvey.";
+const ga = import.meta.env.VITE_GOOGLE_ANALYTICS_ID;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>{title}</title>
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={socialAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={socialImage} />
+    <meta name="twitter:image:alt" content={socialAlt} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {canonical.pathname === "/" && <link rel="alternate" type="text/markdown" href="/index.md" />}
+    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify({
+        "@context": "https://schema.org",
+        "@type": "Person",
+        name: "Vishal Kumar",
+        alternateName: ["vishalk.com"],
+        jobTitle: "Senior product engineer",
+        url: Astro.site,
+        sameAs: ["https://github.com/vishalkdotcom", "https://www.linkedin.com/in/vishalkdotcom"],
+      })}
+    ></script>
+    {ga && (
+      <script is:inline async src={"https://www.googletagmanager.com/gtag/js?id=" + ga}></script>
+    )}
+    {ga && <script define:vars={{ ga }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", ga);
+    </script>}
+  </head>
+  <body>
+    <div class="portfolio">
+      <header>
+        <a class="home" href="/" aria-label="vishalk.com">
+          <Wordmark />
+        </a>
+        <nav>
+          <a href="/#work">Experience</a>
+          <a href="/#radio">App finder</a>
+          <a href="/vishal-cv.pdf">Resume</a>
+          <a class="black" href={"mailto:" + CONTACT_EMAIL}>
+            Email me
+          </a>
+        </nav>
+      </header>
+      <main>
+        <slot />
+      </main>
+      <footer id="contact" tabindex="-1">
+        {import.meta.env.VITE_HIRE_SIGNAL !== "false" && (
+          <div>Open to product and frontend engineering roles</div>
+        )}
+        <span class="links">
+          <a href="https://github.com/vishalkdotcom">
+            GitHub
+            <Arrow />
+          </a>
+          <a href="https://www.linkedin.com/in/vishalkdotcom">
+            LinkedIn
+            <Arrow />
+          </a>
+          <a href="/vishal-cv.pdf" download="Vishal-Kumar-Resume.pdf">
+            Resume ↓
+          </a>
+          <a href={"mailto:" + CONTACT_EMAIL}>{CONTACT_EMAIL}</a>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

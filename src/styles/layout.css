@@ -1,0 +1,210 @@
+@layer components {
+  .portfolio {
+    color: var(--ink);
+    background: var(--canvas);
+    font: 16px/1.45 var(--font-sans);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h1,
+    h2,
+    h3 {
+      font-weight: 700;
+      line-height: 1.03;
+      text-wrap: balance;
+    }
+    p {
+      text-wrap: pretty;
+    }
+    small {
+      font: 12px/1.45 var(--font-mono);
+      letter-spacing: 0.045em;
+      text-transform: uppercase;
+    }
+    button,
+    a,
+    input {
+      color: inherit;
+      font: inherit;
+      letter-spacing: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+      min-height: var(--target);
+      min-width: var(--target);
+    }
+    button {
+      border: 0;
+      padding: 0;
+      background: none;
+      text-align: inherit;
+      user-select: none;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-underline-offset: 4px;
+    }
+    p a {
+      display: inline;
+      position: relative;
+      text-decoration: underline;
+      white-space: nowrap;
+    }
+    p a::after {
+      content: "";
+      position: absolute;
+      inset: 50% 0 auto;
+      height: var(--target);
+      transform: translateY(-50%);
+    }
+    :is(button, a, input):focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 4px;
+    }
+    svg[aria-hidden] {
+      pointer-events: none;
+      user-select: none;
+    }
+    :where(article, .package, #about) {
+      scroll-margin-top: 2rem;
+    }
+
+    header,
+    footer,
+    .flex,
+    nav,
+    .links {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+    header,
+    footer {
+      width: var(--measure);
+      margin: auto;
+      font-size: 14px;
+    }
+    header {
+      border-bottom: 1px solid var(--rule);
+      padding: 16px 0;
+    }
+    .home svg {
+      width: 171px;
+    }
+    .black {
+      color: white;
+      background: var(--ink);
+      padding: 10px 17px;
+      border-radius: 30px;
+      transition: background-color 150ms ease;
+    }
+    .black:active {
+      background: #504d46;
+    }
+    footer {
+      padding: 24px 0 calc(24px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+    footer div:before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #348335;
+      border-radius: 50%;
+      margin-right: 8px;
+    }
+    .links {
+      gap: 0 20px;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .portfolio {
+      nav a:not(.black):hover,
+      footer a:hover,
+      .sectiontitle a:hover {
+        text-decoration: underline;
+      }
+      .black:hover {
+        background: #494740;
+      }
+      p a:hover {
+        text-decoration-thickness: 2px;
+      }
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .portfolio {
+      .black {
+        transition:
+          background-color 150ms ease,
+          scale 150ms ease-out;
+      }
+      .black:active:not(:focus-visible) {
+        scale: 0.97;
+      }
+    }
+  }
+  @media (max-width: 880px) {
+    .portfolio {
+      .home svg {
+        width: 114px;
+      }
+      header,
+      nav,
+      footer {
+        gap: 12px;
+      }
+    }
+  }
+  @media (max-width: 640px) {
+    .portfolio {
+      header {
+        padding: 8px 0;
+      }
+      .home svg {
+        width: clamp(101px, 28vw, 130px);
+      }
+      nav {
+        font-size: 13px;
+        gap: clamp(7px, 3vw, 15px);
+      }
+      nav a:nth-child(-n + 2) {
+        display: none;
+      }
+      nav .black {
+        padding: 8px 12px;
+      }
+      .links {
+        gap: 0 14px;
+        justify-content: flex-start;
+      }
+    }
+  }
+  @media (max-width: 425px) {
+    .portfolio .links {
+      display: grid;
+      grid-template-columns: auto auto;
+      width: 100%;
+      justify-content: space-between;
+    }
+    .portfolio .links a {
+      justify-self: start;
+    }
+    .portfolio .links a:nth-child(even) {
+      justify-self: end;
+    }
+  }
+}
