@@ -20,7 +20,9 @@ Run `bun check`, `bun lint`, `bun run format:check` and `bun run test`. Tests bu
 - Keep the same public scope in HTML, Markdown, the text index and the PDF. Private notes, client screenshots and internal research details stay out of the build.
 - Typography, colours and sizing live in `src/styles/base.css`. Component styles are split by feature.
 - Edit `resume/index.html` and run `node scripts/resume.mjs` to regenerate `public/vishal-cv.pdf`. This requires Playwright Chromium. The generator checks the page count. Inspect the PDF after edits.
-- After changing cover art or typography, run `bun run build` and `node scripts/social-card.mjs` to regenerate `public/og.png`. Rebuild to include the updated file.
+- Edit public identity, links and search copy in `src/profile.ts`. The homepage adds its canonical URL, social tags and linked Schema.org entities in `src/components/ProfileHead.astro`. The 404 page stays out of search results.
+- Edit `public/vishal.svg` and run `node scripts/icons.mjs` to regenerate the multi-size ICO, PNG and Apple icons.
+- After changing the cover art, name or typography, run `bun run build` and `node scripts/social-card.mjs` to regenerate `public/vishal-kumar.png`. Check the centered square crop as well as the full 1200 × 630 image. Rebuild after generating assets.
 - The Pages middleware redirects old document URLs to homepage sections, the PDF or the Markdown index. The production output contains no previous project pages.
 
 ## Deploy

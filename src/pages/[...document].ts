@@ -1,19 +1,15 @@
 import { experience, projects } from "../projects";
-import { CONTACT_EMAIL } from "../contact/content";
+import { profile } from "../profile";
 import type { APIRoute } from "astro";
 
 export function getStaticPaths() {
-  const root = "https://vishalk.com";
+  const home = new URL("/", import.meta.env.SITE).href;
   const body =
     [
-      "# Vishal Kumar",
-      "Senior product engineer · Punjab, India",
-      "[Resume](" +
-        root +
-        "/vishal-cv.pdf) · " +
-        CONTACT_EMAIL +
-        " · [GitHub](https://github.com/vishalkdotcom) · [LinkedIn](https://www.linkedin.com/in/vishalkdotcom)",
-      "I’ve spent over 12 years building software, from workplace surveys to tools for data scientists. These days I design, build and run [awesomeapps.org](https://awesomeapps.org), a directory of free software.",
+      `# ${profile.name}`,
+      `${profile.role} · ${profile.location}`,
+      `[Resume](${home}vishal-cv.pdf) · ${profile.email} · [GitHub](${profile.github}) · [LinkedIn](${profile.linkedin})`,
+      `${profile.introduction} [awesomeapps.org](https://awesomeapps.org), a directory of free software.`,
       "## My projects",
       projects.map((p) => "- [" + p.name + "](" + p.url + ") — " + p.summary).join("\n"),
       "## Experience",
@@ -28,8 +24,8 @@ export function getStaticPaths() {
     entry(
       "sitemap.xml",
       '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>' +
-        root +
-        "/</loc></url></urlset>",
+        home +
+        "</loc></url></urlset>",
     ),
   ];
 }

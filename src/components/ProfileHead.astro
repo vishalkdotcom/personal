@@ -1,0 +1,89 @@
+---
+import { profile } from "../profile";
+import { projects } from "../projects";
+
+const home = new URL("/", Astro.site).href;
+const title = profile.name + " · " + profile.role;
+const image = new URL("/vishal-kumar.png", home).href;
+const alt = `${profile.name}, ${profile.role}. Illustrated boxes for ${new Intl.ListFormat("en").format(projects.map((p) => p.name))}.`;
+const person = home + "#person";
+const site = home + "#website";
+const card = home + "#card";
+const data = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": site,
+      url: home,
+      name: profile.name,
+      alternateName: "vishalk.com",
+      publisher: { "@id": person },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": home + "#profile",
+      url: home,
+      name: title,
+      description: profile.description,
+      inLanguage: "en",
+      isPartOf: { "@id": site },
+      mainEntity: { "@id": person },
+      primaryImageOfPage: { "@id": card },
+      mentions: projects.map((project) => ({
+        "@type": project.id === "awesomeapps" ? "WebSite" : "WebApplication",
+        name: project.name,
+        url: project.url,
+        description: project.summary,
+        creator: { "@id": person },
+      })),
+    },
+    {
+      "@type": "Person",
+      "@id": person,
+      name: profile.name,
+      url: home,
+      jobTitle: profile.role,
+      homeLocation: { "@type": "Place", name: profile.location },
+      sameAs: [profile.github, profile.linkedin],
+      knowsAbout: ["Frontend architecture", "React", "Next.js", "TypeScript", "AI applications"],
+    },
+    {
+      "@type": "ImageObject",
+      "@id": card,
+      url: image,
+      width: 1200,
+      height: 630,
+      caption: alt,
+    },
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={profile.description} />
+<meta name="author" content={profile.name} />
+<meta name="robots" content="max-image-preview:large" />
+<link rel="canonical" href={home} />
+<link rel="alternate" type="text/markdown" href="/index.md" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={profile.name} />
+<meta property="og:locale" content="en_IN" />
+<meta property="og:url" content={home} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={profile.description} />
+<meta property="og:image" content={image} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={profile.description} />
+<meta name="twitter:image" content={image} />
+<meta name="twitter:image:alt" content={alt} />
+<script
+  type="application/ld+json"
+  is:inline
+  set:html={JSON.stringify(data).replaceAll("<", "\\u003c")}
+></script>

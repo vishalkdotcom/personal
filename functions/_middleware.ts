@@ -1,6 +1,8 @@
 import { negotiateAccept, MARKDOWN_TYPE } from "../src/agent/accept";
 
 const redirects: Record<string, string> = {
+  "/favicon.svg": "/vishal.svg",
+  "/og.png": "/vishal-kumar.png",
   "/resume": "/vishal-cv.pdf",
   "/work": "/#shelf",
   "/about": "/#about",

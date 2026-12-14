@@ -1,5 +1,4 @@
 # Remote Quality Gate: format → lint → types → test → build.
-# Orthogonal to Claude helper workflows and perf/LHCI cutover jobs.
 name: Quality
 
 on:

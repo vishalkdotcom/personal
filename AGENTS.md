@@ -16,6 +16,5 @@ Domain terms live in `CONTEXT.md`. For how to use domain docs and ADRs, see `doc
 Issue tracking is Obsidian vault `pro` (Project → Spec → Ticket), not GitHub Issues or `.scratch/`. See `docs/agents/issue-tracker.md`, `docs/agents/triage-labels.md`, and the project skill `pro-vault`.
 
 For Astro / build / deploy constraints, see `docs/agents/stack.md`.
-For the SvelteKit perf cutover baseline, see `docs/agents/perf-baseline.md`.
 
 `/ship` runs the Ship Review Gate (fix-in-loop before commit); details in `.agents/skills/ship/`.
