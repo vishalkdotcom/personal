@@ -1,8 +1,12 @@
 # vishalk.com portfolio
 
-Personal site for Vishal Kumar. The public surface is an app-shell workspace over Work, About, Resume, and Contact — not a chat or IDE product.
+A single page for Vishal Kumar’s work. The shelf links directly to four products. Experience pairs short descriptions of the work with dates and roles. The radio lets visitors sample the free software directory. Resume links open or download the PDF.
 
-## Language
+Keep public summaries short. Show what Vishal owned and what changed for people. Keep client screenshots and internal research methods out of all public outputs, including Markdown and downloadable files.
+
+## Historical terminology
+
+The following terms describe the retired site and its architecture decisions.
 
 **App Shell**:
 The whole-site chrome: left IA, center stage, and right context, used for every mode.

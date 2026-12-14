@@ -71,27 +71,21 @@ check(
   home.body.includes('"@type":"Person"') || home.body.includes('"@type": "Person"'),
 );
 check(
-  "homepage Organization JSON-LD",
-  home.body.includes('"@type":"Organization"') || home.body.includes('"@type": "Organization"'),
-);
-check(
-  "homepage WebSite JSON-LD",
-  home.body.includes('"@type":"WebSite"') || home.body.includes('"@type": "WebSite"'),
-);
-check(
   "homepage alternateName includes vishalk.com",
   /"alternateName":\s*\[/.test(home.body) && home.body.includes("vishalk.com"),
 );
-check(
-  "Organization contactPoint + PostalAddress",
-  /"@type":\s*"ContactPoint"/.test(home.body) && /"@type":\s*"PostalAddress"/.test(home.body),
-);
-
-for (const path of ["/about", "/contact"]) {
+for (const slug of ["awesomeapps", "pdfgrid"]) {
+  const path = "/work/tools/" + slug;
   const page = await get(path);
-  const text = visibleText(page.body);
-  check(`${path} HTTP 200`, page.status === 200, `status ${page.status}`);
-  check(`${path} 500+ chars`, text.length >= 500, `${text.length} chars`);
+  check(
+    path + " redirects to the shelf",
+    page.status === 301 && page.response.headers.get("location")?.endsWith("/#" + slug),
+  );
+  const markdown = await get(path + ".md");
+  check(
+    path + ".md redirects to index.md",
+    markdown.status === 301 && markdown.response.headers.get("location")?.endsWith("/index.md"),
+  );
 }
 
 const homeMd = await get("/", { headers: { Accept: "text/markdown" } });
@@ -102,14 +96,7 @@ check(
   homeMd.response.headers.get("content-type") ?? `status ${homeMd.status}`,
 );
 
-const md = await get("/about", { headers: { Accept: "text/markdown" } });
-const vary = md.response.headers.get("vary") ?? "";
-check("Accept: text/markdown is 200", md.status === 200, `status ${md.status}`);
-check(
-  "markdown Content-Type",
-  (md.response.headers.get("content-type") ?? "").includes("text/markdown"),
-  md.response.headers.get("content-type") ?? "",
-);
+const vary = homeMd.response.headers.get("vary") ?? "";
 check(
   "Vary includes Accept",
   vary
@@ -119,23 +106,29 @@ check(
   vary || "(missing)",
 );
 
-const sibling = await get("/about.md");
+const sibling = await get("/index.md");
 check(
-  "/about.md is markdown",
+  "/index.md is markdown",
   sibling.status === 200 &&
     (sibling.response.headers.get("content-type") ?? "").includes("text/markdown"),
 );
 
 const sitemap = await get("/sitemap.xml");
 check(
-  "/sitemap.xml has lastmod",
-  sitemap.status === 200 && sitemap.body.includes("<lastmod>") && sitemap.body.includes("<urlset"),
+  "/sitemap.xml lists only the homepage",
+  sitemap.status === 200 &&
+    sitemap.body.includes("<loc>https://vishalk.com/</loc>") &&
+    !sitemap.body.includes("/work/") &&
+    sitemap.body.includes("<urlset"),
 );
 
 const llms = await get("/llms.txt");
 check(
-  "/llms.txt has when-to-use guidance",
-  llms.status === 200 && /when to use this/i.test(llms.body),
+  "/llms.txt matches public text",
+  llms.status === 200 &&
+    llms.body.includes("PDFGrid") &&
+    llms.body === sibling.body &&
+    sibling.body === homeMd.body,
 );
 
 const robots = await get("/robots.txt");

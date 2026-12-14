@@ -1,0 +1,39 @@
+---
+import type { experience } from "../projects";
+interface Props {
+  name: (typeof experience)[number]["id"];
+}
+const { name } = Astro.props;
+---
+
+<svg viewBox="0 0 24 24" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true">
+  {name === "independent" && (
+    <g>
+      <path d="M2 3h7v2h13v1h1v14h-1v1H2v-1H1V4h1z" />
+      <path fill="#ff6635" d="M2 4h6v2h14v13H2z" />
+      <path fill="#ffdfc7" d="M4 7h16v2H4z" />
+      <path d="M1 9h9V8h13v12H1z" />
+      <path fill="#ff8656" d="M2 10h9V9h11v10H2z" />
+      <path fill="#ffd6bb" d="M2 10h9v1H2zm9-1h11v1H11z" />
+      <path d="M13 12h2v1h1v-1h2v1h1v2h-1v1h-1v1h-1v1h-1v-1h-1v-1h-1v-1h-1v-2h1z" />
+    </g>
+  )}
+  {name === "labor-solutions" && (
+    <g>
+      <path d="M2 3h20v1h1v16h-1v1H2v-1H1V4h1z" />
+      <path fill="#fffdf4" d="M2 4h20v15H2z" />
+      <path fill="#64e1bf" d="M2 4h20v3H2z" />
+      <path d="M2 7h20v1H2zm1-2h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM4 14h4v3H4zm6-4h4v7h-4zm6 2h4v5h-4z" />
+      <path fill="#37b89a" d="M5 15h2v1H5zm6-4h2v5h-2zm6 2h2v3h-2z" />
+    </g>
+  )}
+  {name === "advance-auto-parts" && (
+    <g>
+      <path d="M4 2h16v1h1v19H3V3h1z" />
+      <path fill="#ffcf20" d="M4 3h16v5H4zm0 6h16v5H4zm0 6h16v5H4z" />
+      <path fill="#fff2ac" d="M4 3h16v1H4zm0 6h16v1H4zm0 6h16v1H4z" />
+      <path d="M6 5h6v1H6zm0 6h6v1H6zm0 6h6v1H6zm10-13h3v3h-3zm0 6h3v3h-3zm0 6h3v3h-3z" />
+      <path fill="#fff" d="M17 5h1v1h-1zm0 6h1v1h-1zm0 6h1v1h-1z" />
+    </g>
+  )}
+</svg>

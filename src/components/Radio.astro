@@ -1,0 +1,171 @@
+---
+import Arrow from "./Arrow.astro";
+import NewTabLink from "./NewTabLink.astro";
+import { apps } from "../apps";
+const app = apps[0];
+---
+
+<div class="dark">
+  <section id="radio" aria-label="App finder">
+    <div class="radiohead">
+      <h2>
+        Find a <i>free app</i>
+      </h2>
+      <p>
+        <span class="tune">Turn the dial to browse</span>
+        <noscript>Browse</noscript> eight apps from{" "}
+        <NewTabLink href="https://awesomeapps.org">
+          awesomeapps.org
+          <Arrow />
+        </NewTabLink>
+        .
+      </p>
+    </div>
+    <noscript>
+      <ul>
+        {apps.map((a) => (
+          <li>
+            <NewTabLink href={"https://awesomeapps.org/apps/" + a.slug}>
+              {a.name} · {a.category} <Arrow />
+            </NewTabLink>
+          </li>
+        ))}
+      </ul>
+    </noscript>
+    <div class="metal">
+      <div class="face">
+        <div class="speaker"></div>
+        <div class="display">
+          <div aria-live="polite" aria-atomic="true">
+            <div class="flex">
+              <small id="channel">CH 01 / 08</small>
+              <small id="category">{app.category}</small>
+            </div>
+            <h3 id="station">{app.name}</h3>
+            <p>{app.description}</p>
+          </div>
+          <div class="flex">
+            <NewTabLink
+              id="openApp"
+              aria-label={"View app " + app.name + " on awesomeapps.org"}
+              href={"https://awesomeapps.org/apps/" + app.slug}
+            >
+              View app <Arrow />
+            </NewTabLink>
+            <small>Slide to tune ↓</small>
+          </div>
+          <div class="ticks">
+            <span aria-hidden="true"></span>
+            <input
+              type="range"
+              min="0"
+              max={apps.length - 1}
+              value="0"
+              aria-label="Choose app"
+              aria-valuetext={app.name}
+            />
+          </div>
+        </div>
+      </div>
+      <div class="bottom">
+        <div class="brand">
+          FM–08<small>awesomeapps.org</small>
+        </div>
+        <div class="keys">
+          <button id="prev" aria-label="Previous app">
+            ‹ PREV
+          </button>
+          <button id="next" aria-label="Next app">
+            NEXT ›
+          </button>
+          <button id="shuffle" aria-label="Shuffle apps">
+            SHUFFLE
+          </button>
+        </div>
+        <button
+          class="dial"
+          aria-label="Next app on the dial"
+          title="Click for the next app or drag to tune"
+        >
+          <i aria-hidden="true" style="transform:rotate(-140deg)"></i>
+        </button>
+      </div>
+    </div>
+    <div class="presets" role="group" aria-label="App presets">
+      <small>Presets</small>
+      {apps.map((a, i) => (
+        <button aria-pressed={i === 0 ? "true" : "false"}>{a.name}</button>
+      ))}
+    </div>
+  </section>
+</div>
+<script>
+  import { apps } from "../apps";
+  const el = (s: string) => document.querySelector<HTMLElement>("#radio " + s)!;
+  const slider = document.querySelector<HTMLInputElement>(".ticks input")!;
+  const presets = document.querySelectorAll<HTMLButtonElement>(".presets button");
+  const dial = el(".dial");
+  const needle = el(".ticks span");
+  const knob = el(".dial i");
+  const count = apps.length;
+  const angle = (index: number) => (index * 280) / (count - 1) - 140;
+  let rotation = angle(0);
+  let channel = 0;
+
+  // Only ease click/tap changes. A slider, drag or key should track the input immediately.
+  function tune(n: number, click?: MouseEvent) {
+    const next = ((n % count) + count) % count;
+    if (next === channel) return;
+    channel = next;
+    const app = apps[channel];
+    el("#channel").textContent =
+      "CH " + String(channel + 1).padStart(2, "0") + " / " + String(count).padStart(2, "0");
+    el("#category").textContent = app.category;
+    el("#station").textContent = app.name;
+    el(".display p").textContent = app.description;
+    el("#openApp").setAttribute("href", "https://awesomeapps.org/apps/" + app.slug);
+    el("#openApp").ariaLabel = "View app " + app.name + " on awesomeapps.org";
+    slider.value = String(channel);
+    slider.ariaValueText = app.name;
+    el(".metal").classList.toggle("stepping", Boolean(click?.detail));
+    needle.style.transform = "translateX(" + (channel * 100) / (count - 1) + "%)";
+    // Follow the shortest arc, even between the last and first presets.
+    const target = angle(channel);
+    rotation = target + 360 * Math.round((rotation - target) / 360);
+    knob.style.transform = "rotate(" + rotation + "deg)";
+    presets.forEach((b, i) => (b.ariaPressed = String(i === channel)));
+  }
+
+  presets.forEach((b, i) => (b.onclick = (e) => tune(i, e)));
+  slider.oninput = () => tune(slider.valueAsNumber);
+  el("#prev").onclick = (e) => tune(channel - 1, e);
+  el("#next").onclick = (e) => tune(channel + 1, e);
+  el("#shuffle").onclick = (e) => tune(channel + 1 + Math.floor(Math.random() * (count - 1)), e);
+
+  let drag: { id: number; start: number; initial: number } | undefined;
+  let dragged = false;
+  dial.onpointerdown = (e) => {
+    if (!e.isPrimary || e.button !== 0 || drag) return;
+    dial.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, start: e.clientX - e.clientY, initial: channel };
+    dragged = false;
+  };
+  dial.onpointermove = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const steps = Math.round((e.clientX - e.clientY - drag.start) / 20);
+    if (steps) dragged = true;
+    tune(drag.initial + steps);
+  };
+  dial.onpointercancel = (e) => {
+    if (drag?.id !== e.pointerId) return;
+    tune(drag.initial);
+    drag = undefined;
+    dragged = false;
+  };
+  dial.onlostpointercapture = (e) => {
+    if (drag?.id === e.pointerId) drag = undefined;
+  };
+  dial.onclick = (e) => {
+    if (!dragged || !e.detail) tune(channel + 1, e);
+  };
+</script>

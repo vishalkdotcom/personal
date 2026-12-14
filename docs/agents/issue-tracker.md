@@ -1,6 +1,6 @@
 # Issue tracker: pro vault
 
-Tracker of record: Obsidian vault **`pro`** (`E:\vishal\vaults\pro`).
+Tracker of record: Obsidian vault **`pro`**.
 
 Layout, types, Bases, CLI: vault `AGENTS.md` + `CONTEXT.md`. Entry skill: **`pro-vault`**.
 

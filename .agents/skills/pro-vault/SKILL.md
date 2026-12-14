@@ -13,7 +13,6 @@ description: >-
 | | |
 |---|---|
 | **Label** | `pro` |
-| **Windows** | `E:\vishal\vaults\pro` |
 | **CLI** | `obsidian vault=pro …` (this machine: `%USERPROFILE%\bin\obsidian.cmd` → Scoop `Obsidian.com`) |
 
 ## Conventions
