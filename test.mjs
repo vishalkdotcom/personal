@@ -7,6 +7,32 @@ const origin = "http://127.0.0.1:" + server.port;
 const b = await chromium.launch({
   executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined,
 });
+
+async function checkLinks(page) {
+  const links = await page.locator("a").evaluateAll((items) =>
+    items.map((link) => ({
+      href: link.getAttribute("href"),
+      download: link.hasAttribute("download"),
+      target: link.target,
+      safe: link.relList.contains("noopener"),
+      description: document.getElementById(link.getAttribute("aria-describedby"))?.textContent,
+    })),
+  );
+  for (const link of links) {
+    if (link.href.startsWith("https://") || (link.href === "/vishal-cv.pdf" && !link.download)) {
+      assert.equal(link.target, "_blank", link.href);
+      assert(link.safe, link.href);
+      assert.equal(link.description, "Opens in a new tab", link.href);
+    } else {
+      assert.equal(link.target, "", link.href);
+    }
+  }
+  assert.equal(
+    await page.locator('a[href="/vishal-cv.pdf"][download="Vishal-Kumar-Resume.pdf"]').count(),
+    1,
+  );
+}
+
 try {
   for (const width of [1440, 881, 390, 320]) {
     const p = await b.newPage({
@@ -21,6 +47,7 @@ try {
     });
     await p.goto(origin);
     await p.waitForSelector(".package");
+    await checkLinks(p);
     await p.evaluate(() => document.fonts.ready);
     await p.waitForTimeout(160);
 
@@ -135,6 +162,7 @@ try {
   for (const width of [320, 820, 1440]) {
     const page = await b.newPage({ viewport: { width, height: 900 }, javaScriptEnabled: false });
     await page.goto(origin);
+    await checkLinks(page);
     assert.equal(await page.locator("link[rel=alternate]").getAttribute("href"), "/index.md");
     assert.equal(
       await page.locator("link[rel=canonical]").getAttribute("href"),

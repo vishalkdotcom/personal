@@ -1,4 +1,5 @@
 ---
+import NewTabLink from "../components/NewTabLink.astro";
 import Arrow from "../components/Arrow.astro";
 import Site from "../components/Site.astro";
 import Radio from "../components/Radio.astro";
@@ -21,7 +22,11 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
       <p class="statement">
         I’ve spent over 12 years building software, from workplace surveys to tools for data
         scientists. These days I design, build and run{" "}
-        <a href="https://awesomeapps.org">awesomeapps.org</a>, a directory of free software.
+        <NewTabLink href="https://awesomeapps.org">
+          awesomeapps.org
+          <Arrow />
+        </NewTabLink>
+        , a directory of free software.
       </p>
     </div>
     <div class="sectiontitle">
@@ -32,7 +37,12 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
       {projects.map((p) => {
         const Cover = covers[p.id];
         return (
-          <a class="package" id={p.id} href={p.url} style={{ "--paper": p.paper, "--type": p.ink }}>
+          <NewTabLink
+            class="package"
+            id={p.id}
+            href={p.url}
+            style={{ "--paper": p.paper, "--type": p.ink }}
+          >
             <span aria-hidden="true" class="shadow">
               <span class="box">
                 <Cover />
@@ -44,7 +54,7 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
               <Arrow />
             </span>
             <span class="blurb">{p.summary}</span>
-          </a>
+          </NewTabLink>
         );
       })}
     </div>
@@ -52,10 +62,10 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
   <section id="work" aria-labelledby="work-title">
     <div class="sectiontitle">
       <h2 id="work-title">Experience</h2>
-      <a href="/vishal-cv.pdf">
+      <NewTabLink href="/vishal-cv.pdf">
         Full resume
         <Arrow />
-      </a>
+      </NewTabLink>
     </div>
     {experience.map((job) => (
       <article class="entry" id={job.id}>

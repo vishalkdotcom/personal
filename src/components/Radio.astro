@@ -1,4 +1,6 @@
 ---
+import Arrow from "./Arrow.astro";
+import NewTabLink from "./NewTabLink.astro";
 import { apps } from "../apps";
 const app = apps[0];
 ---
@@ -12,16 +14,20 @@ const app = apps[0];
       <p>
         <span class="tune">Turn the dial to browse</span>
         <noscript>Browse</noscript> eight apps from{" "}
-        <a href="https://awesomeapps.org">awesomeapps.org</a>.
+        <NewTabLink href="https://awesomeapps.org">
+          awesomeapps.org
+          <Arrow />
+        </NewTabLink>
+        .
       </p>
     </div>
     <noscript>
       <ul>
         {apps.map((a) => (
           <li>
-            <a href={"https://awesomeapps.org/apps/" + a.slug}>
-              {a.name} · {a.category}
-            </a>
+            <NewTabLink href={"https://awesomeapps.org/apps/" + a.slug}>
+              {a.name} · {a.category} <Arrow />
+            </NewTabLink>
           </li>
         ))}
       </ul>
@@ -39,15 +45,13 @@ const app = apps[0];
             <p>{app.description}</p>
           </div>
           <div class="flex">
-            <a
+            <NewTabLink
               id="openApp"
-              aria-label={"View app " + app.name + " on awesomeapps.org (opens in a new tab)"}
-              target="_blank"
-              rel="noopener"
+              aria-label={"View app " + app.name + " on awesomeapps.org"}
               href={"https://awesomeapps.org/apps/" + app.slug}
             >
-              View app ↗
-            </a>
+              View app <Arrow />
+            </NewTabLink>
             <small>Slide to tune ↓</small>
           </div>
           <div class="ticks">
@@ -120,7 +124,7 @@ const app = apps[0];
     el("#station").textContent = app.name;
     el(".display p").textContent = app.description;
     el("#openApp").setAttribute("href", "https://awesomeapps.org/apps/" + app.slug);
-    el("#openApp").ariaLabel = "View app " + app.name + " on awesomeapps.org (opens in a new tab)";
+    el("#openApp").ariaLabel = "View app " + app.name + " on awesomeapps.org";
     slider.value = String(channel);
     slider.ariaValueText = app.name;
     el(".metal").classList.toggle("stepping", Boolean(click?.detail));
