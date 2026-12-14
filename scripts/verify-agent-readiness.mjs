@@ -1,7 +1,6 @@
 #!/usr/bin/env bun
 /**
  * Live checks for agent readiness. Usage:
- *   bun scripts/verify-agent-readiness.mjs https://cursor-agent-readiness-2a91.vishalk.pages.dev
  *   bun scripts/verify-agent-readiness.mjs https://vishalk.com
  */
 import { AI_CRAWLER_UA_TOKENS } from "../src/agent/ai-crawler-allowlist.ts";
@@ -66,14 +65,28 @@ const homeText = visibleText(home.body);
 check("homepage HTTP 200", home.status === 200, `status ${home.status}`);
 check("homepage has H1", /<h1[\s>]/i.test(home.body));
 check("homepage 500+ chars without JS", homeText.length >= 500, `${homeText.length} chars`);
+const json = home.body.match(/<script[^>]+type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/i);
+const graph = json ? (JSON.parse(json[1])["@graph"] ?? []) : [];
+const profile = graph.find((item) => item["@type"] === "ProfilePage");
+const person = graph.find((item) => item["@type"] === "Person");
 check(
-  "homepage Person JSON-LD",
-  home.body.includes('"@type":"Person"') || home.body.includes('"@type": "Person"'),
+  "homepage identifies the profile owner",
+  person?.name === "Vishal Kumar" && profile?.mainEntity?.["@id"] === person["@id"],
 );
 check(
-  "homepage alternateName includes vishalk.com",
-  /"alternateName":\s*\[/.test(home.body) && home.body.includes("vishalk.com"),
+  "404 omits profile data",
+  !unknown.body.includes("application/ld+json") && unknown.body.includes("noindex"),
 );
+for (const [path, type] of [
+  ["/vishal.svg", "image/svg+xml"],
+  ["/vishal-kumar.png", "image/png"],
+]) {
+  const asset = await fetch(base + path, { method: "HEAD" });
+  check(
+    path + " appears in HTML and resolves",
+    home.body.includes(path) && asset.ok && asset.headers.get("content-type")?.startsWith(type),
+  );
+}
 for (const slug of ["awesomeapps", "pdfgrid"]) {
   const path = "/work/tools/" + slug;
   const page = await get(path);

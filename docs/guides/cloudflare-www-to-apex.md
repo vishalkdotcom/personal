@@ -25,7 +25,7 @@ Official sources:
 
 ```text
 curl.exe -sI https://www.vishalk.com/
-curl.exe -sI https://www.vishalk.com/contact
+curl.exe -sI https://www.vishalk.com/vishal-cv.pdf
 curl.exe -sI https://vishalk.com/
 ```
 
@@ -45,7 +45,7 @@ Use the hostname-specific wildcard instead ([different hostname example](https:/
 | Status code | **301** |
 | Preserve query string | **Enabled** |
 
-`${2}` is the path after `www.vishalk.com/`. Do **not** use a static target of `https://vishalk.com/` — that drops `/contact`.
+`${2}` is the path after `www.vishalk.com/`. Do **not** use a static target of `https://vishalk.com/` — that drops `/vishal-cv.pdf`.
 
 **Do:** Zone **Rules** → **Redirect Rule** → deploy the table above. Apex must **not** be in the match.
 
@@ -55,19 +55,19 @@ Use the hostname-specific wildcard instead ([different hostname example](https:/
 
 ```text
 curl.exe -sI https://www.vishalk.com/
-curl.exe -sI https://www.vishalk.com/contact
-curl.exe -sI "https://www.vishalk.com/contact?ref=test"
-curl.exe -sI http://www.vishalk.com/contact
+curl.exe -sI https://www.vishalk.com/vishal-cv.pdf
+curl.exe -sI "https://www.vishalk.com/vishal-cv.pdf?ref=test"
+curl.exe -sI http://www.vishalk.com/vishal-cv.pdf
 curl.exe -sI https://vishalk.com/
-curl.exe -sI https://vishalk.com/contact
+curl.exe -sI https://vishalk.com/vishal-cv.pdf
 ```
 
 | Request | Status | `Location` |
 | --- | --- | --- |
 | `https://www.vishalk.com/` | 301 | `https://vishalk.com/` (path not dropped) |
-| `https://www.vishalk.com/contact` | 301 | `https://vishalk.com/contact` |
-| `…/contact?ref=test` | 301 | query still present |
-| `http://www.vishalk.com/contact` | 301 | `https://vishalk.com/contact` (not `https://www…`) |
+| `https://www.vishalk.com/vishal-cv.pdf` | 301 | `https://vishalk.com/vishal-cv.pdf` |
+| `…/vishal-cv.pdf?ref=test` | 301 | query still present |
+| `http://www.vishalk.com/vishal-cv.pdf` | 301 | `https://vishalk.com/vishal-cv.pdf` (not `https://www…`) |
 | apex URLs | **200** | no redirect |
 
 A second `curl.exe -sI` on each `Location` must be **200** on apex — one hop, no `pages.dev` in the chain.

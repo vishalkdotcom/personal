@@ -56,55 +56,15 @@ Submitting is a **hint**, not a guarantee Google will crawl every URL ([Search C
 
 **Done when:** The Sitemaps report row is **Success** (may take a while). If it is **Couldn’t fetch**, open the row and fix what it names.
 
-## Step 4 — URL Inspection + request indexing
+## Step 4 — Inspect the homepage
 
-Inspect at least:
+Enter `https://vishalk.com/` in [URL Inspection](https://support.google.com/webmasters/answer/9012289). Run **Test live URL**. Check that Google can crawl the page, that indexing is allowed and that the declared canonical URL is the homepage. After publishing a significant change, request indexing once.
 
-- `https://vishalk.com/`
-- `https://vishalk.com/work`
-- `https://vishalk.com/contact`
-- `https://vishalk.com/about`
-- `https://vishalk.com/resume`
+The sitemap contains one URL by design. Old pages such as `/work`, `/about` and `/contact` redirect to sections of the homepage. A redirect notice in the Pages report is expected for these URLs.
 
-**Do** ([URL Inspection](https://support.google.com/webmasters/answer/9012289)):
+## Step 5 — Verify identity and previews
 
-1. Paste the URL into the inspection bar at the top.
-2. Read whether it is **on Google**.
-3. **Test live URL**. Crawl allowed / Page fetch should succeed; indexing allowed should be yes.
-4. If the live test is clean, **Request indexing**. Daily request limits apply; the sitemap covers the rest.
-
-**Done when:** Live test is successful for those URLs. Indexed vs “discovered, not indexed” can lag **days to weeks**. Re-inspect later; do not hammer Request indexing.
-
-## Step 5 — Page indexing vs “I only see home”
-
-**Do:** Search Console → **Indexing** → **Pages** ([Page indexing report](https://support.google.com/webmasters/answer/7440203)).
-
-- **Not indexed** with a reason (duplicate, crawled – currently not indexed, etc.) is the real diagnosis.
-- This report is **not** Google Analytics. A visitor who never loads `/work` will never create a GA row for `/work`, even if `/work` is indexed.
-
-**Done when:** You can name how many URLs are indexed and open one “not indexed” reason if the count is only `/`.
-
-## Step 6 — How they found you on Google (queries + pages)
-
-This is the only place that shows **the search terms**. Analytics only sees “google / organic,” not the query.
-
-**Do:** Search Console → **Performance** → **Search results**.
-
-- **Queries** tab: what they typed. Filter for `vishalk.com`, `vishalk`, `vishal kumar frontend`, `vishal kumar punjab`.
-- **Pages** tab: which URLs got the impressions and clicks (`/`, `/work`, `/contact`, …).
-
-To see the same data next to GA behavior, link the two products ([steps in the GA4 guide](./google-analytics-4.md#step-7--google-search-queries-link-search-console)).
-
-A query that is exactly **vishal kumar** will usually be other people. That is expected for a common name ([Google: avoid generic site names](https://developers.google.com/search/docs/appearance/site-names)). Success is impressions for **disambiguating** queries and for `vishalk.com`, not winning the generic name.
-
-**Done when:** You have looked at Queries at least once after data exists (often a few days after verification). Empty is normal on day one.
-
-## Failures to check
-
-| Symptom | Likely cause |
-| --- | --- |
-| DNS verify fails | TXT not at apex, wrong string, or not propagated yet |
-| Sitemap Couldn’t fetch | File 5xx, wrong property (http vs https), or blocked to Googlebot |
-| Only `/` indexed | New shells not crawled yet; request indexing + wait; confirm `/work` is 200 without `noindex` |
-| www still in the index | Finish the [www 301 guide](./cloudflare-www-to-apex.md) then re-inspect www |
-| Sitemaps report empty | File is only in robots.txt — submit `https://vishalk.com/sitemap.xml` in this property (apex URL, not www) |
+- Use the [Rich Results Test](https://search.google.com/test/rich-results) to check the profile page and its main person. Use the [Schema Markup Validator](https://validator.schema.org/) for the broader graph.
+- Confirm Googlebot can retrieve the homepage, Googlebot-Image can retrieve `/vishal.svg`, and the icon works at small sizes. Google [recrawls favicons](https://developers.google.com/search/docs/appearance/favicon-in-search) on its own schedule.
+- Inspect the homepage in [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) after a card update. LinkedIn caches previews separately from the browser.
+- Use **Performance → Search results → Queries** to track searches for the domain and name. The [Analytics guide](./google-analytics-4.md) covers visits and outbound links.

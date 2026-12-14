@@ -8,6 +8,8 @@ function request(path: string, accept = "text/html", method = "GET") {
   });
 }
 it.each([
+  ["/favicon.svg", "/vishal.svg"],
+  ["/og.png", "/vishal-kumar.png"],
   ["/resume", "/vishal-cv.pdf"],
   ["/work", "/#shelf"],
   ["/contact", "/#contact"],

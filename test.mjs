@@ -8,6 +8,84 @@ const b = await chromium.launch({
   executablePath: existsSync("/usr/bin/chromium") ? "/usr/bin/chromium" : undefined,
 });
 
+async function checkMetadata(page) {
+  const tag = (name) =>
+    page.locator(`meta[name="${name}"],meta[property="${name}"]`).getAttribute("content");
+  const home = "https://vishalk.com/";
+  const image = home + "vishal-kumar.png";
+  const title = await page.title();
+  assert.match(title, /Vishal Kumar.*Senior Product Engineer/);
+  const description = await tag("description");
+  assert.match(description, /awesomeapps\.org/);
+  assert.equal(await tag("robots"), "max-image-preview:large");
+  assert.equal(await tag("og:url"), home);
+  assert.equal(await tag("twitter:card"), "summary_large_image");
+  for (const prefix of ["og", "twitter"]) {
+    assert.equal(await tag(prefix + ":title"), title);
+    assert.equal(await tag(prefix + ":description"), description);
+    assert.equal(await tag(prefix + ":image"), image);
+    assert.match(await tag(prefix + ":image:alt"), /Vishal Kumar.*awesomeapps\.org/);
+  }
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+  assert.equal(data["@context"], "https://schema.org");
+  const node = (type) => data["@graph"].find((item) => item["@type"] === type);
+  const profile = node("ProfilePage");
+  const person = node("Person");
+  assert.equal(profile.url, home);
+  assert.equal(profile.mainEntity["@id"], person["@id"]);
+  assert.equal(profile.isPartOf["@id"], node("WebSite")["@id"]);
+  assert.equal(node("WebSite").publisher["@id"], person["@id"]);
+  assert.equal(profile.primaryImageOfPage["@id"], node("ImageObject")["@id"]);
+  assert.equal(node("ImageObject").url, image);
+  assert.equal(person.name, await page.innerText("h1"));
+  assert.deepEqual(
+    person.sameAs,
+    await page.locator('footer a[href^="https:"]').evaluateAll((links) => links.map((a) => a.href)),
+  );
+  assert.deepEqual(
+    profile.mentions.map((p) => new URL(p.url).href),
+    await page.locator(".package").evaluateAll((links) => links.map((a) => a.href)),
+  );
+
+  for (const [path, width, height] of [
+    ["/vishal-kumar.png", 1200, 630],
+    ["/vishal-96.png", 96, 96],
+    ["/apple-touch-icon.png", 180, 180],
+  ]) {
+    const res = await page.request.get(origin + path);
+    assert.equal(res.headers()["content-type"], "image/png");
+    const png = await res.body();
+    assert.equal(png.readUInt32BE(16), width);
+    assert.equal(png.readUInt32BE(20), height);
+  }
+  const icons = await page
+    .locator('link[rel="icon"],link[rel="apple-touch-icon"]')
+    .evaluateAll((links) => links.map((l) => l.getAttribute("href")));
+  assert.deepEqual(icons, [
+    "/favicon.ico",
+    "/vishal-96.png",
+    "/vishal.svg",
+    "/apple-touch-icon.png",
+  ]);
+  const svg = await page.request.get(origin + "/vishal.svg");
+  assert.match(svg.headers()["content-type"], /image\/svg\+xml/);
+  assert.match(await svg.text(), /<title>Vishal Kumar<\/title>/);
+  const ico = await (await page.request.get(origin + "/favicon.ico")).body();
+  assert.deepEqual([ico[6], ico[22], ico[38]], [16, 32, 48]);
+  const sitemap = await (await page.request.get(origin + "/sitemap.xml")).text();
+  assert.deepEqual(sitemap.match(/<loc>.*?<\/loc>/g), [`<loc>${home}</loc>`]);
+  await page.goto(origin + "/404.html");
+  assert.equal(await tag("robots"), "noindex");
+  assert.equal(
+    await page
+      .locator(
+        'link[rel=canonical],meta[property^="og:"],meta[name^="twitter:"],script[type="application/ld+json"]',
+      )
+      .count(),
+    0,
+  );
+}
+
 async function checkLinks(page) {
   const links = await page.locator("a").evaluateAll((items) =>
     items.map((link) => ({
@@ -182,12 +260,6 @@ try {
       ],
     );
     assert.equal(await page.locator('a[href="/vishal-cv.pdf"]').count(), 3);
-    assert.equal(
-      await page.locator('meta[property="og:image"]').getAttribute("content"),
-      "https://vishalk.com/og.png",
-    );
-    const card = await page.request.get(origin + "/og.png");
-    assert.equal(card.headers()["content-type"], "image/png");
     const pdf = await page.request.get(origin + "/vishal-cv.pdf");
     assert.equal((await pdf.body()).subarray(0, 4).toString(), "%PDF");
     for (const hash of await page
@@ -200,10 +272,7 @@ try {
     for (const node of await page.locator(".package .blurb, .entry .desc").all()) {
       assert.ok(md.includes(await node.innerText()));
     }
-    assert.equal(
-      (await (await page.request.get(origin + "/sitemap.xml")).text()).match(/<loc>/g)?.length,
-      1,
-    );
+    if (width === 1440) await checkMetadata(page);
     assert(!existsSync("dist/work"));
     assert(!existsSync("dist/media"));
     await page.close();

@@ -4,7 +4,7 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": ["dist/**", "docs/perf/**", ".scratch/**"],
+  "ignorePatterns": ["dist/**", ".scratch/**"],
   "env": {
     "builtin": true
   },

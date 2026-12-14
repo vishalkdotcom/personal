@@ -8,6 +8,7 @@ import Snap from "../components/Snap.astro";
 import Grid from "../components/Grid.astro";
 import Survey from "../components/Survey.astro";
 import WorkIcon from "../components/WorkIcon.astro";
+import { profile } from "../profile";
 import { projects, experience } from "../projects";
 const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, promptsurvey: Survey };
 ---
@@ -16,12 +17,13 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
   <section id="shelf" aria-label="Independent projects">
     <div class="intro" id="about">
       <div>
-        <h1>Vishal Kumar</h1>
-        <p>Senior product engineer · Punjab, India</p>
+        <h1>{profile.name}</h1>
+        <p>
+          {profile.role} · {profile.location}
+        </p>
       </div>
       <p class="statement">
-        I’ve spent over 12 years building software, from workplace surveys to tools for data
-        scientists. These days I design, build and run{" "}
+        {profile.introduction}{" "}
         <NewTabLink href="https://awesomeapps.org">
           awesomeapps.org
           <Arrow />
