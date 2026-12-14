@@ -42,6 +42,10 @@ async function checkMetadata(page) {
     person.sameAs,
     await page.locator('footer a[href^="https:"]').evaluateAll((links) => links.map((a) => a.href)),
   );
+  // The portfolio lists selected work. App-specific rich results belong on the product sites.
+  for (const project of profile.mentions) {
+    assert.equal(project["@type"], project.name === "awesomeapps.org" ? "WebSite" : "CreativeWork");
+  }
   assert.deepEqual(
     profile.mentions.map((p) => new URL(p.url).href),
     await page.locator(".package").evaluateAll((links) => links.map((a) => a.href)),
