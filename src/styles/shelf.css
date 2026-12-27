@@ -151,6 +151,13 @@
       margin: 8px 0 0;
       letter-spacing: -0.035em;
     }
+    .intro .case-link {
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      justify-content: flex-start;
+      text-underline-offset: 4px;
+    }
     .intro .statement {
       font-size: 17px;
       line-height: 1.55;
