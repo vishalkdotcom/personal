@@ -1,4 +1,4 @@
-import { experience, projects } from "../projects";
+import { caseStudy, experience, projects } from "../projects";
 import { profile } from "../profile";
 import type { APIRoute } from "astro";
 
@@ -12,6 +12,14 @@ export function getStaticPaths() {
       `${profile.introduction} [awesomeapps.org](https://awesomeapps.org), a directory of free software.`,
       "## My projects",
       projects.map((p) => "- [" + p.name + "](" + p.url + ") — " + p.summary).join("\n"),
+      "## Featured project: " + caseStudy.project,
+      "### " + caseStudy.title,
+      caseStudy.intro,
+      ...caseStudy.decisions.map(
+        (decision) => "#### " + decision.title + "\n\n" + decision.description,
+      ),
+      caseStudy.date + ": " + caseStudy.outcome,
+      caseStudy.links.map((link) => "[" + link.name + "](" + link.url + ")").join(" · "),
       "## Experience",
       ...experience.map(
         (job) => "### " + job.name + " · " + job.dates + "\n\n" + job.role + "\n\n" + job.summary,

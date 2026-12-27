@@ -156,6 +156,16 @@ try {
       );
     assert.equal(await p.locator("dialog,template").count(), 0);
     assert.equal(await p.locator(".entry .desc:visible").count(), 3);
+    const caseLink = p.getByRole("link", { name: "AwesomeApps case study" });
+    await caseLink.focus();
+    await p.keyboard.press("Enter");
+    assert.equal(new URL(p.url()).hash, "#awesomeapps-case-study");
+    assert(
+      await p.getByRole("heading", { name: "Building trust into software discovery" }).isVisible(),
+    );
+    for (const link of await p.locator(".case-link, .case-visit, .case-links a").all()) {
+      assert(await link.evaluate((el) => el.offsetHeight >= 44 && el.offsetWidth >= 44));
+    }
     for (const item of await p.locator(".package").all()) {
       await item.focus();
       assert(await item.evaluate((el) => el === document.activeElement));
@@ -273,7 +283,9 @@ try {
     }
     const md = await (await page.request.get(origin + "/index.md")).text();
     assert.equal(md, await (await page.request.get(origin + "/llms.txt")).text());
-    for (const node of await page.locator(".package .blurb, .entry .desc").all()) {
+    for (const node of await page
+      .locator(".package .blurb, .entry .desc, .case-intro, .case-decision p, .case-outcome")
+      .all()) {
       assert.ok(md.includes(await node.innerText()));
     }
     if (width === 1440) await checkMetadata(page);

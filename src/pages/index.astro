@@ -8,6 +8,7 @@ import Snap from "../components/Snap.astro";
 import Grid from "../components/Grid.astro";
 import Survey from "../components/Survey.astro";
 import WorkIcon from "../components/WorkIcon.astro";
+import CaseStudy from "../components/CaseStudy.astro";
 import { profile } from "../profile";
 import { projects, experience } from "../projects";
 const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, promptsurvey: Survey };
@@ -22,14 +23,19 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
           {profile.role} · {profile.location}
         </p>
       </div>
-      <p class="statement">
-        {profile.introduction}{" "}
-        <NewTabLink href="https://awesomeapps.org">
-          awesomeapps.org
-          <Arrow />
-        </NewTabLink>
-        , a directory of free software.
-      </p>
+      <div class="intro-copy">
+        <p class="statement">
+          {profile.introduction}{" "}
+          <NewTabLink href="https://awesomeapps.org">
+            awesomeapps.org
+            <Arrow />
+          </NewTabLink>
+          , a directory of free software.
+        </p>
+        <a class="case-link" href="#awesomeapps-case-study">
+          AwesomeApps case study ↓
+        </a>
+      </div>
     </div>
     <div class="sectiontitle">
       <h2>My projects</h2>
@@ -61,6 +67,7 @@ const covers = { awesomeapps: Directory, snap2paper: Snap, pdfgrid: Grid, prompt
       })}
     </div>
   </section>
+  <CaseStudy />
   <section id="work" aria-labelledby="work-title">
     <div class="sectiontitle">
       <h2 id="work-title">Experience</h2>
